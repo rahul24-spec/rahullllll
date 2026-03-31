@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Barcelona | Fan Hub</title>
+    <style>
+        :root {
+            --barca-blue: #004d98;
+            --barca-red: #a50044;
+            --barca-gold: #edbb00;
+            --light-grey: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            background-color: var(--light-grey);
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--barca-blue) 50%, var(--barca-red) 50%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--barca-gold);
+        }
+
+        nav {
+            background: #222;
+            padding: 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        main, aside {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h2 { color: var(--barca-blue); border-left: 5px solid var(--barca-red); padding-left: 10px; }
+        
+        .btn {
+            display: inline-block;
+            background: var(--barca-red);
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .btn:hover { background: var(--barca-blue); }
+
+        footer { text-align: center; padding: 20px; background: #222; color: white; margin-top: 20px; }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FC BARCELONA</h1>
+    <p>Official Information & Heritage Portal</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#history">History</a>
+    <a href="#culture">Culture</a>
+</nav>
+
+<div class="container">
+    <main id="about">
+        <h2>Welcome to the Camp Nou</h2>
+        <p>Founded in 1899 by Joan Gamper, FC Barcelona has become a symbol of Catalan culture and Barcelonism. With a motto like <strong>"Més que un club"</strong>, the team represents more than just football; it represents the soul of a city.</p>
+        
+        <h3>Current Status</h3>
+        <p>The club is currently undergoing a massive renovation of the <strong>Spotify Camp Nou</strong>, aiming to create the most modern stadium in Europe while maintaining the legendary atmosphere that fans love.</p>
+    </main>
+
+    <aside>
+        <h2>Explore More</h2>
+        <h3>The Heritage</h3>
+        <p>Dive deep into the moments that defined football history.</p>
+        <a href="https://www.fcbarcelona.com/en/card/643731/history" class="btn" target="_blank">Full History Timeline</a>
+
+        <hr>
+
+        <h3>The Identity</h3>
+        <p>Learn about La Masia and the unique "Tiki-Taka" playing style.</p>
+        <a href="https://www.fcbarcelona.com/en/club/la-masia" class="btn" target="_blank">Discover La Masia</a>
+    </aside>
+</div>
+
+<footer>
+    <p>&copy; 2026 Barca Fan Project. Not affiliated with FC Barcelona.</p>
+</footer>
+
+</body>
+</html>
+<div class="match-card" style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h4 style="margin: 0;">FC Barcelona vs Real Madrid</h4>
+        <p style="margin: 5px 0; color: #666;">May 10, 2026 • Spotify Camp Nou</p>
+    </div>
+    <a href="https://www.fcbarcelona.com/en/tickets/football" target="_blank" class="btn" style="background: #a50044; color: gold; padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 4px;">
+        Book Tickets
+    </a>
+<div id="match-tickets-container">
+    </div>
+
+<script>
+    async function fetchMatches() {
+        const response = await fetch('/api/matches');
+        const matches = await response.json();
+        const container = document.getElementById('match-tickets-container');
+
+        container.innerHTML = matches.map(match => `
+            <div class="match-card" style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; background: white;">
+                <div>
+                    <h4 style="margin: 0; color: #004d98;">FC Barcelona vs ${match.opponent}</h4>
+                    <p style="margin: 5px 0; color: #666;">${match.date} • ${match.venue}</p>
+                </div>
+                <a href="${match.ticketUrl}" target="_blank" class="btn" style="background: #a50044; color: gold; padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 4px;">
+                    Book Tickets
+                </a>
+            </div>
+        `).join('');
+    }
+
+    fetchMatches();
+</script>
